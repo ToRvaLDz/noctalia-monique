@@ -1,0 +1,12 @@
+{
+  "plugins": [
+    {
+      "id": "monique",
+      "name": "Monique",
+      "version": "1.0.0",
+      "description": "Switch monitor profiles from the bar. Shows the active profile and lets you switch between saved configurations.",
+      "author": "ToRvaLDz",
+      "tags": ["Bar", "System", "Panel"]
+    }
+  ]
+}

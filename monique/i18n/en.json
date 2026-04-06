@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "title": "Monitor Profiles",
+    "no-profile": "No active profile",
+    "no-profiles": "No profiles saved. Open Monique to create one.",
+    "not-installed": "monique not found. Install Monique to use this plugin."
+  },
+  "actions": {
+    "widget-settings": "Widget settings"
+  },
+  "settings": {
+    "title": "Monique",
+    "description": "Switch monitor profiles from the bar and customize how it looks.",
+    "active-color": "Active profile color",
+    "active-color-desc": "Icon color when a profile is active",
+    "inactive-color": "Inactive color",
+    "inactive-color-desc": "Icon color when no profile is active",
+    "refresh-interval": "Refresh interval",
+    "refresh-interval-desc": "How often to poll for the active profile"
+  },
+  "toast": {
+    "title": "Monitor Profiles",
+    "switched": "Switched to",
+    "error": "Failed to switch profile"
+  }
+}

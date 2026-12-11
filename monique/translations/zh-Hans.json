@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "title": "显示器配置",
+    "no-profile": "无活动配置",
+    "no-profiles": "没有已保存的配置。打开 Monique 以创建一个。",
+    "not-installed": "未找到 monique。请安装 Monique 以使用此插件。"
+  },
+  "actions": {
+    "open-monique": "打开 Monique"
+  },
+  "settings": {
+    "show_profile_label": {
+      "label": "显示配置名称",
+      "description": "在状态栏图标旁边显示当前活动配置的名称"
+    },
+    "refresh_interval": {
+      "label": "刷新间隔",
+      "description": "轮询活动配置的频率 (ms)"
+    }
+  },
+  "toast": {
+    "title": "显示器配置",
+    "switched": "已切换至 {name}",
+    "error": "切换配置失败"
+  }
+}

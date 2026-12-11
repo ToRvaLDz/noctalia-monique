@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "title": "Monitor-Profile",
+    "no-profile": "Kein aktives Profil",
+    "no-profiles": "Keine Profile gespeichert. Öffne Monique, um eines zu erstellen.",
+    "not-installed": "monique nicht gefunden. Installiere Monique, um dieses Plugin zu nutzen."
+  },
+  "actions": {
+    "open-monique": "Monique öffnen"
+  },
+  "settings": {
+    "show_profile_label": {
+      "label": "Profilname anzeigen",
+      "description": "Den aktiven Profilnamen neben dem Symbol in der Leiste anzeigen"
+    },
+    "refresh_interval": {
+      "label": "Aktualisierungsintervall",
+      "description": "Wie oft das aktive Profil abgefragt wird (ms)"
+    }
+  },
+  "toast": {
+    "title": "Monitor-Profile",
+    "switched": "Gewechselt zu {name}",
+    "error": "Profilwechsel fehlgeschlagen"
+  }
+}

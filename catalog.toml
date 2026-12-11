@@ -1,0 +1,13 @@
+# Indice per Noctalia v5 (sorgente plugin). La v4 usa registry.json.
+[[plugin]]
+id           = "torvaldz/monique"
+name         = "Monique"
+version      = "2.0.0"
+author       = "ToRvaLDz"
+license      = "MIT"
+icon         = "device-desktop"
+description  = "Switch monitor profiles from the bar. Shows the active profile and lets you switch between saved configurations."
+deprecated   = false
+plugin_api   = 42
+tags         = ["monitor", "display", "profiles"]
+dependencies = ["monique"]

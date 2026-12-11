@@ -1,0 +1,26 @@
+{
+  "panel": {
+    "title": "Profili monitor",
+    "no-profile": "Nessun profilo attivo",
+    "no-profiles": "Nessun profilo salvato. Apri Monique per crearne uno.",
+    "not-installed": "monique non trovato. Installa Monique per usare questo plugin."
+  },
+  "actions": {
+    "open-monique": "Apri Monique"
+  },
+  "settings": {
+    "show_profile_label": {
+      "label": "Mostra nome profilo",
+      "description": "Mostra il nome del profilo attivo accanto all'icona nella barra"
+    },
+    "refresh_interval": {
+      "label": "Intervallo di aggiornamento",
+      "description": "Con quale frequenza viene controllato il profilo attivo (ms)"
+    }
+  },
+  "toast": {
+    "title": "Profili monitor",
+    "switched": "Passato a {name}",
+    "error": "Cambio profilo fallito"
+  }
+}

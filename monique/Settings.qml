@@ -14,15 +14,15 @@ ColumnLayout {
     pluginApi?.manifest?.metadata?.defaultSettings?.refreshInterval ||
     3000
 
+  property bool editShowProfileLabel:
+    pluginApi?.pluginSettings?.showProfileLabel ??
+    pluginApi?.manifest?.metadata?.defaultSettings?.showProfileLabel ??
+    false
+
   property string editActiveColor:
     pluginApi?.pluginSettings?.activeColor ||
     pluginApi?.manifest?.metadata?.defaultSettings?.activeColor ||
     "primary"
-
-  property string editInactiveColor:
-    pluginApi?.pluginSettings?.inactiveColor ||
-    pluginApi?.manifest?.metadata?.defaultSettings?.inactiveColor ||
-    "none"
 
   spacing: Style.marginM
 
@@ -45,18 +45,24 @@ ColumnLayout {
     Layout.bottomMargin: Style.marginM
   }
 
+  NToggle {
+    label: pluginApi?.tr("settings.show-profile-label")
+    description: pluginApi?.tr("settings.show-profile-label-desc")
+    checked: root.editShowProfileLabel
+    onToggled: checked => root.editShowProfileLabel = checked
+  }
+
+  NDivider {
+    Layout.fillWidth: true
+    Layout.topMargin: Style.marginM
+    Layout.bottomMargin: Style.marginM
+  }
+
   NColorChoice {
     label: pluginApi?.tr("settings.active-color")
     description: pluginApi?.tr("settings.active-color-desc")
     currentKey: root.editActiveColor
     onSelected: key => root.editActiveColor = key
-  }
-
-  NColorChoice {
-    label: pluginApi?.tr("settings.inactive-color")
-    description: pluginApi?.tr("settings.inactive-color-desc")
-    currentKey: root.editInactiveColor
-    onSelected: key => root.editInactiveColor = key
   }
 
   NDivider {
@@ -84,7 +90,7 @@ ColumnLayout {
 
     pluginApi.pluginSettings.refreshInterval = root.editRefreshInterval
     pluginApi.pluginSettings.activeColor = root.editActiveColor
-    pluginApi.pluginSettings.inactiveColor = root.editInactiveColor
+    pluginApi.pluginSettings.showProfileLabel = root.editShowProfileLabel
 
     pluginApi.saveSettings()
     Logger.i("Monique", "Settings saved")

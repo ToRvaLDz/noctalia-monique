@@ -25,7 +25,7 @@
     "defaultSettings": {
       "refreshInterval": 3000,
       "activeColor": "primary",
-      "inactiveColor": "none"
+      "showProfileLabel": false
     }
   }
 }

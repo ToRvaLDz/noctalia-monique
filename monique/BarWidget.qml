@@ -4,6 +4,7 @@ import Quickshell
 import qs.Commons
 import qs.Widgets
 import qs.Services.UI
+import Quickshell.Io
 
 Item {
   id: root
@@ -22,15 +23,14 @@ Item {
     ?? pluginApi?.manifest?.metadata?.defaultSettings?.activeColor
     ?? "primary"
 
-  readonly property string inactiveColorKey: pluginApi?.pluginSettings?.inactiveColor
-    ?? pluginApi?.manifest?.metadata?.defaultSettings?.inactiveColor
-    ?? "none"
+  readonly property bool showProfileLabel: pluginApi?.pluginSettings?.showProfileLabel
+    ?? pluginApi?.manifest?.metadata?.defaultSettings?.showProfileLabel
+    ?? true
 
   readonly property bool hasActiveProfile: (mainInstance?.activeProfile ?? "") !== ""
 
   readonly property color resolvedIconColor: {
-    var key = hasActiveProfile ? activeColorKey : inactiveColorKey
-    var resolved = Color.resolveColorKeyOptional(key)
+    var resolved = Color.resolveColorKeyOptional(activeColorKey)
     if (!resolved || resolved === "transparent" || resolved.a === 0)
       return mouseArea.containsMouse ? Color.mOnHover : Color.mOnSurface
     return resolved
@@ -40,7 +40,7 @@ Item {
     if (!(mainInstance?.moniqueInstalled ?? false)) {
       return Style.capsuleHeight
     }
-    if (hasActiveProfile) {
+    if (hasActiveProfile && showProfileLabel) {
       return contentRow.implicitWidth + Style.marginM * 2
     }
     return Style.capsuleHeight
@@ -65,15 +65,15 @@ Item {
       spacing: Style.marginS
 
       NIcon {
-        icon: "monitor"
-        pointSize: Style.fontSizeXXXL
+        icon: "device-desktop"
+        pointSize: Style.toOdd(Style.capsuleHeight * 0.48)
         applyUiScale: false
         color: root.resolvedIconColor
-        opacity: (mainInstance?.isRefreshing ?? false) ? 0.5 : 1.0
+        opacity: 1.0
       }
 
       NText {
-        visible: root.hasActiveProfile
+        visible: root.hasActiveProfile && root.showProfileLabel
         text: mainInstance?.activeProfile ?? ""
         pointSize: Style.fontSizeXS
         color: root.resolvedIconColor
@@ -83,37 +83,36 @@ Item {
     }
   }
 
+  Process {
+    id: openMoniqueProcess
+    command: ["monique"]
+  }
+
   NPopupContextMenu {
     id: contextMenu
 
-    model: {
-      var items = []
-      var profiles = mainInstance?.profiles ?? []
-      for (var i = 0; i < profiles.length; i++) {
-        var p = profiles[i]
-        items.push({
-          "label": p,
-          "action": "switch:" + p,
-          "icon": (p === (mainInstance?.activeProfile ?? "")) ? "check" : "monitor",
-          "enabled": true
-        })
-      }
-      items.push({
+    model: [
+      {
+        "label": pluginApi?.tr("actions.open-monique"),
+        "action": "open-monique",
+        "icon": "device-desktop-cog",
+        "enabled": mainInstance?.moniqueInstalled ?? false
+      },
+      {
         "label": pluginApi?.tr("actions.widget-settings"),
         "action": "widget-settings",
         "icon": "settings"
-      })
-      return items
-    }
+      }
+    ]
 
     onTriggered: action => {
       contextMenu.close()
       PanelService.closeContextMenu(screen)
 
-      if (action === "widget-settings") {
+      if (action === "open-monique") {
+        openMoniqueProcess.running = true
+      } else if (action === "widget-settings") {
         BarService.openPluginSettings(screen, pluginApi.manifest)
-      } else if (action.startsWith("switch:")) {
-        mainInstance?.switchProfile(action.slice(7))
       }
     }
   }
@@ -124,6 +123,15 @@ Item {
     hoverEnabled: true
     cursorShape: Qt.PointingHandCursor
     acceptedButtons: Qt.LeftButton | Qt.RightButton
+
+    onEntered: {
+      if (root.hasActiveProfile)
+        TooltipService.show(root, mainInstance.activeProfile, BarService.getTooltipDirection(root.screen?.name))
+    }
+
+    onExited: {
+      TooltipService.hide()
+    }
 
     onClicked: mouse => {
       if (mouse.button === Qt.LeftButton) {

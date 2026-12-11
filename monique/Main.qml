@@ -115,7 +115,7 @@ Item {
         ToastService.showNotice(
           pluginApi?.tr("toast.title"),
           pluginApi?.tr("toast.switched") + " " + switchProcess.profileName,
-          "monitor"
+          "device-desktop"
         )
       } else {
         var err = String(switchProcess.stderr.text || "").trim()

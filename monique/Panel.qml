@@ -50,7 +50,7 @@ Item {
           spacing: Style.marginS
 
           NIcon {
-            icon: "monitor"
+            icon: "device-desktop"
             pointSize: Style.fontSizeL
             color: Color.mPrimary
           }
@@ -130,7 +130,7 @@ Item {
               required property string modelData
               Layout.fillWidth: true
               text: modelData
-              icon: modelData === (mainInstance?.activeProfile ?? "") ? "check" : "monitor"
+              icon: modelData === (mainInstance?.activeProfile ?? "") ? "check" : "device-desktop"
               backgroundColor: modelData === (mainInstance?.activeProfile ?? "")
                 ? Qt.alpha(Color.mPrimary, 0.15)
                 : "transparent"

@@ -1,11 +1,12 @@
 --!nonstrict
--- Widget della barra: icona + (opzionale) nome del profilo attivo.
--- Click sinistro apre il pannello, click destro apre la GUI di Monique.
+-- Bar widget: icon plus (optionally) the active profile name.
+-- Left click toggles the panel, right click opens the Monique GUI.
 
 local PANEL_ID = "torvaldz/monique:panel"
 
 local installed = noctalia.state.get("monique.installed") == true
 local active = noctalia.state.get("monique.active") or ""
+local binPath = noctalia.state.get("monique.path") or ""
 
 local function render()
   local showLabel = noctalia.getConfig("show_profile_label") == true
@@ -32,13 +33,17 @@ noctalia.state.watch("monique.installed", function(value)
   render()
 end)
 
+noctalia.state.watch("monique.path", function(value)
+  binPath = value or ""
+end)
+
 noctalia.state.watch("monique.active", function(value)
   active = value or ""
   render()
 end)
 
 function update()
-  -- Tutto è guidato dallo stato del service: tick lenti
+  -- Everything is driven by the service state: tick slowly
   noctalia.setUpdateInterval(60000)
   render()
 end
@@ -52,8 +57,8 @@ function onClick()
 end
 
 function onRightClick()
-  if installed then
-    noctalia.runAsync({ "monique" })
+  if binPath ~= "" then
+    noctalia.runAsync({ binPath })
   end
 end
 

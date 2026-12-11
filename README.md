@@ -15,7 +15,7 @@ Switch monitor profiles from the Noctalia bar. Shows the active profile as a too
 ## Requirements
 
 - [Monique](https://github.com/ToRvaLDz/monique) installed and available in `$PATH`
-- Noctalia v5 (plugin API 42, Noctalia ≥ 5.4.0) or Noctalia v4 (≥ 4.0.0)
+- Noctalia v5 (plugin API 60, Noctalia ≥ 5.7.0) or Noctalia v4 (≥ 4.0.0)
 
 The `monique/` folder ships both versions side by side: Noctalia v5 reads `plugin.toml` and the `.luau` entries, Noctalia v4 reads `manifest.json` and the QML files.
 

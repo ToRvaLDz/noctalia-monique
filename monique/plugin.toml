@@ -1,25 +1,25 @@
-# Monique per Noctalia v5: un service headless interroga la CLI di monique e
-# pubblica lo stato; widget e pannello sono client sottili di quello stato.
-# I file QML/manifest.json nella stessa cartella restano per Noctalia v4.
+# Monique for Noctalia v5: a headless service polls the monique CLI and
+# publishes shared state; the bar widget and the panel are thin clients of it.
+# The QML files and manifest.json in this folder are the Noctalia v4 plugin.
 
 id = "torvaldz/monique"
 name = "Monique"
-version = "2.0.0"
-plugin_api = 42
+version = "2.1.0"
+plugin_api = 60
 author = "ToRvaLDz"
 license = "MIT"
 icon = "device-desktop"
 description = "Switch monitor profiles from the bar. Shows the active profile and lets you switch between saved configurations."
-tags = ["monitor", "display", "profiles"]
+tags = ["bar", "panel", "service", "system", "hardware", "hyprland", "sway", "niri"]
 dependencies = ["monique"]
 
-# Plugin-level: letto dal service
+# Plugin-level: read by the service
 [[setting]]
 key = "refresh_interval"
 type = "int"
 label_key = "settings.refresh_interval.label"
 description_key = "settings.refresh_interval.description"
-default = 3000
+default = 5000
 min = 1000
 max = 30000
 step = 1000

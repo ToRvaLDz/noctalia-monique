@@ -1,9 +1,10 @@
 --!nonstrict
--- Pannello: elenco dei profili salvati, click per applicarne uno.
--- Lo switch vero lo esegue il service (comando via noctalia.state).
+-- Panel: lists the saved profiles, click one to apply it.
+-- The switch itself runs in the service (command sent through noctalia.state).
 
 local installed = false
 local active = ""
+local binPath = ""
 local profiles = {}
 local busy = false
 local seq = 0
@@ -73,7 +74,9 @@ local function render()
       glyph = "settings",
       variant = "outline",
       onClick = function()
-        noctalia.runAsync({ "monique" })
+        if binPath ~= "" then
+          noctalia.runAsync({ binPath })
+        end
         panel.close()
       end,
     }))
@@ -84,6 +87,7 @@ end
 local function pull()
   installed = noctalia.state.get("monique.installed") == true
   active = noctalia.state.get("monique.active") or ""
+  binPath = noctalia.state.get("monique.path") or ""
   profiles = noctalia.state.get("monique.profiles") or {}
   busy = noctalia.state.get("monique.busy") == true
 end
@@ -91,13 +95,14 @@ end
 noctalia.state.watch("monique.installed", function(v) installed = v == true; render() end)
 noctalia.state.watch("monique.active", function(v) active = v or ""; render() end)
 noctalia.state.watch("monique.profiles", function(v) profiles = v or {}; render() end)
+noctalia.state.watch("monique.path", function(v) binPath = v or "" end)
 noctalia.state.watch("monique.busy", function(v) busy = v == true; render() end)
 
 function onOpen(_context)
   isOpen = true
   pull()
   render()
-  -- Aggiorna la lista: profili creati dalla GUI nel frattempo
+  -- Reload the list: profiles may have been created in the GUI meanwhile
   sendCmd("refresh")
 end
 

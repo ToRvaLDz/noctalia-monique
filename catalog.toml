@@ -1,13 +1,13 @@
-# Indice per Noctalia v5 (sorgente plugin). La v4 usa registry.json.
+# Noctalia v5 plugin source index. Noctalia v4 uses registry.json.
 [[plugin]]
 id           = "torvaldz/monique"
 name         = "Monique"
-version      = "2.0.0"
+version      = "2.1.0"
 author       = "ToRvaLDz"
 license      = "MIT"
 icon         = "device-desktop"
 description  = "Switch monitor profiles from the bar. Shows the active profile and lets you switch between saved configurations."
 deprecated   = false
-plugin_api   = 42
-tags         = ["monitor", "display", "profiles"]
+plugin_api   = 60
+tags         = ["bar", "panel", "service", "system", "hardware", "hyprland", "sway", "niri"]
 dependencies = ["monique"]

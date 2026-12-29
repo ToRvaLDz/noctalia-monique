@@ -56,7 +56,8 @@ local function profileList()
       end,
     }))
   end
-  return ui.column({ gap = 4, align = "stretch" }, rows)
+  -- Past the panel's max_height the list scrolls; header and footer stay visible
+  return ui.scroll({ key = "profiles", gap = 4, align = "stretch", flexGrow = 1 }, rows)
 end
 
 local function render()
@@ -81,7 +82,7 @@ local function render()
       end,
     }))
   end
-  panel.render(ui.column({ gap = 12, align = "stretch" }, body))
+  panel.render(ui.column({ gap = 12, align = "stretch", flexGrow = 1 }, body))
 end
 
 local function pull()

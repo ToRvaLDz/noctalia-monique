@@ -4,7 +4,7 @@
 
 id = "torvaldz/monique"
 name = "Monique"
-version = "2.1.0"
+version = "2.1.1"
 plugin_api = 60
 author = "ToRvaLDz"
 license = "MIT"
